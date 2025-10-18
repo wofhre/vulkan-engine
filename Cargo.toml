@@ -1,0 +1,12 @@
+[package]
+name = "vulkan-engine"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "game"
+
+[dependencies]
+ash = "0.38.0"
+sdl3 = { version = "0.15.1", features = ["ash"] }
+sdl3-sys = "0.5.7"

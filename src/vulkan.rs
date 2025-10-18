@@ -1,0 +1,44 @@
+use std::ffi::CStr;
+use std::cell::LazyCell;
+
+use ash::{vk, khr};
+
+pub const ALLOCATION_CALLBACKS: Option<&vk::AllocationCallbacks<'_>> = None;
+
+pub const VALIDATION_LAYERS: [&CStr; 1] = [
+    c"VK_LAYER_KHRONOS_validation",
+];
+
+#[cfg(debug_assertions)]
+pub const ENABLE_VALIDATION_LAYERS: bool = true;
+#[cfg(not(debug_assertions))]
+pub const ENABLE_VALIDATION_LAYERS: bool = false;
+
+pub const REQUIRED_DEVICE_EXTENSIONS: [&CStr; 4] = [
+    khr::swapchain::NAME,
+    khr::spirv_1_4::NAME,
+    khr::synchronization2::NAME,
+    khr::create_renderpass2::NAME,
+];
+
+pub const REQUIRED_INSTANCE_EXTENSIONS: LazyCell<Vec<String>> = LazyCell::new(|| {
+    let sdl_extensions = utils::sdl3_vulkan_instance_extensions().expect("Failed to retrieve sdl vulkan extensions.");
+
+    sdl_extensions
+});
+
+pub mod instance;
+pub use instance::VkInstance;
+
+pub mod device;
+pub use device::VkDevice;
+pub use device::VkQueue;
+pub use device::VkDeviceBuilder;
+
+pub mod utils;
+
+
+pub mod khr_surface;
+pub use khr_surface::VkKHRSurfaceInstance;
+pub use khr_surface::VkKHRSurface;
+
