@@ -27,8 +27,8 @@ pub const REQUIRED_INSTANCE_EXTENSIONS: LazyCell<Vec<String>> = LazyCell::new(||
     sdl_extensions
 });
 
-pub mod instance;
-pub use instance::VkInstance;
+pub mod context;
+pub use context::VkContext;
 
 pub mod device;
 pub use device::VkDevice;
@@ -37,8 +37,9 @@ pub use device::VkDeviceBuilder;
 
 pub mod utils;
 
-
 pub mod khr_surface;
-pub use khr_surface::VkKHRSurfaceInstance;
-pub use khr_surface::VkKHRSurface;
+pub use khr_surface::VkKhrSurfaceContext;
+pub use khr_surface::VkKhrSurface;
 
+pub mod khr_swapchain;
+pub use khr_swapchain::VkKhrSwapchainContext;

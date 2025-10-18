@@ -3,7 +3,7 @@ use std::ffi;
 
 use ash::{vk, khr, Device};
 
-use super::{VkInstance, VkKHRSurfaceInstance};
+use super::{VkContext, VkKhrSurfaceContext};
 
 pub struct VkDevice<'a> {
     device: Device,
@@ -21,6 +21,12 @@ pub struct VkDeviceBuilder<'a> {
 pub struct VkQueue<'a> {
     queue: vk::Queue,
     _marker: marker::PhantomData<&'a ()>,
+}
+
+impl<'a> VkDevice<'a> {
+    pub fn device(&self) -> &Device {
+        &self.device
+    }
 }
 
 impl<'a> VkDeviceBuilder<'a> {
@@ -45,7 +51,7 @@ impl<'a> VkDeviceBuilder<'a> {
         self
     }
     /// Build a device, using a physical_device and queue family indicies to generate the [`VkQueue`]s.
-    pub fn build<'i>(self, vk_instance: &'i VkInstance, queue_family_indicies: &[u32]) -> Result<(VkDevice<'i>, Vec<VkQueue<'i>>), vk::Result> {
+    pub fn build<'i>(self, vk_context: &'i VkContext, queue_family_indicies: &[u32]) -> Result<(VkDevice<'i>, Vec<VkQueue<'i>>), vk::Result> {
         let queue_priorities = 0.0;
         let queue_create_info: Vec<vk::DeviceQueueCreateInfo> = queue_family_indicies.iter().map(|&i| {
             vk::DeviceQueueCreateInfo {
@@ -67,7 +73,7 @@ impl<'a> VkDeviceBuilder<'a> {
             ..Default::default()
         };
 
-        let device = unsafe { vk_instance.instance().create_device(self.device, &device_create_info, super::ALLOCATION_CALLBACKS) }?;
+        let device = unsafe { vk_context.instance().create_device(self.device, &device_create_info, super::ALLOCATION_CALLBACKS) }?;
         let mut queues = Vec::new();
         for index in queue_family_indicies {
             let queue = unsafe { device.get_device_queue(*index, 0) };

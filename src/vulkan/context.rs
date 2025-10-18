@@ -2,12 +2,12 @@ use std::ffi;
 
 use ash::{vk, Entry, Instance};
 
-pub struct VkInstance {
+pub struct VkContext {
     instance: Instance,
     entry: Entry,
 }
 
-impl VkInstance {
+impl VkContext {
     pub fn new(entry: Entry, application_name: &str, enabled_extensions: Vec<String>) -> Self {
         let application_name = ffi::CString::new(application_name).expect("Application name NulError.");
 
@@ -60,7 +60,7 @@ impl VkInstance {
     }
 }
 
-impl Drop for VkInstance {
+impl Drop for VkContext {
     fn drop(&mut self) {
         unsafe { self.instance.destroy_instance(super::ALLOCATION_CALLBACKS); }
     }

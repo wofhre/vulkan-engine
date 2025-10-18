@@ -6,6 +6,9 @@ edition = "2024"
 [[bin]]
 name = "game"
 
+[[bin]]
+name = "utils"
+
 [dependencies]
 ash = "0.38.0"
 sdl3 = { version = "0.15.1", features = ["ash"] }
