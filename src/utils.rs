@@ -1,8 +1,7 @@
-
-/// Implementation of the [fnv1a algorithim] for a slice of bytes.
+/// Implementation of the [fnv1a hash] for a slice of bytes.
 ///
-/// [fnv1a algorithim]: https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash
-pub const fn fnv1a(bytes: &[u8]) -> u64 {
+/// [fnv1a hash]: https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash
+pub const fn fnv1a_64(bytes: &[u8]) -> u64 {
     const FNV_OFFSET_BASIS: u64 = 0xcbf29ce484222325;
     const FNV_PRIME: u64 = 0x00000100000001b3;
     let mut hash = FNV_OFFSET_BASIS;
@@ -15,4 +14,11 @@ pub const fn fnv1a(bytes: &[u8]) -> u64 {
     }
 
     hash
+}
+
+#[macro_export]
+macro_rules! hstr {
+    ($s:literal) => {
+        $crate::utils::fnv1a_64($s.as_bytes())
+    };
 }

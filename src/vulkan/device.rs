@@ -98,6 +98,12 @@ impl<'a> Drop for VkDevice<'a> {
     }
 }
 
+impl<'a> VkQueue<'a> {
+    pub fn handle(&self) -> vk::Queue {
+        self.queue
+    }
+}
+
 /* maybe use a device builder, because lots of different behaviour makes this confusing
  * you could have it allow you to build up queues on it as well
  */

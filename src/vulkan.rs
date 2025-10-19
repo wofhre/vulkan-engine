@@ -22,8 +22,12 @@ pub const REQUIRED_DEVICE_EXTENSIONS: [&CStr; 4] = [
 ];
 
 pub const REQUIRED_INSTANCE_EXTENSIONS: LazyCell<Vec<String>> = LazyCell::new(|| {
-    let sdl_extensions = utils::sdl3_vulkan_instance_extensions().expect("Failed to retrieve sdl vulkan extensions.");
+    let mut sdl_extensions = utils::sdl3_vulkan_instance_extensions().expect("Failed to retrieve sdl vulkan extensions.");
 
+    let mut other = vec![
+    ];
+
+    sdl_extensions.append(&mut other);
     sdl_extensions
 });
 
